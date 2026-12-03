@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0E1620">
+<title>Sea Snack — сравнение и предложение</title>
+<link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="css/tokens.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 20px;border-radius:999px;background:var(--primary);color:var(--primary-ink);font-weight:800;text-decoration:none;font-size:15px;white-space:nowrap}
+.btn.ghost{background:var(--surface-2);color:var(--ink)}
+
+/* шапка страницы */
+.nav{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+.nav img.logo{height:28px}
+.nav ul{display:flex;gap:4px;list-style:none;overflow-x:auto}
+.nav ul a{display:block;padding:8px 14px;border-radius:999px;color:var(--muted);text-decoration:none;font-weight:700;font-size:14px;white-space:nowrap}
+.nav ul a:hover{background:var(--surface);color:var(--ink)}
+@media (max-width:760px){.nav .btn{display:none}}
+
+section{padding:72px 0 0}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--primary);margin-bottom:12px}
+h1{font-size:clamp(34px,6vw,60px);font-weight:800;letter-spacing:-.02em;line-height:1.05;max-width:16ch;text-wrap:balance}
+h2{font-size:clamp(26px,4vw,38px);font-weight:800;letter-spacing:-.015em;line-height:1.15;text-wrap:balance}
+.lead{color:var(--muted);font-size:18px;max-width:60ch;margin-top:16px}
+.hero{padding-top:64px}
+.hero .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.sechead{display:flex;flex-direction:column;gap:12px;margin-bottom:32px}
+.sechead p{color:var(--muted);max-width:62ch}
+
+/* сравнение */
+.cmp{display:grid;grid-template-columns:minmax(0,390px) minmax(0,1fr);gap:40px;align-items:start}
+@media (max-width:900px){.cmp{grid-template-columns:minmax(0,1fr)}}
+.frame{position:relative;width:390px;max-width:100%;height:844px;border-radius:40px;overflow:hidden;border:8px solid var(--surface-2);background:var(--bg);margin:0 auto}
+.frame iframe{width:100%;height:100%;border:0;display:block}
+.frame .before{position:absolute;inset:0;overflow:hidden;background:#FCF8F0;z-index:3}
+.frame .before img{width:100%;height:100%;object-fit:cover;object-position:top}
+.frame.cur{height:600px;cursor:ew-resize;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.frame.cur iframe{pointer-events:none}
+.frame .bar{position:absolute;top:0;bottom:0;width:44px;margin-left:-22px;z-index:4;display:flex;justify-content:center}
+.frame .bar::before{content:"";width:3px;height:100%;background:var(--primary)}
+.frame .knob{position:absolute;top:50%;width:40px;height:40px;margin-top:-20px;border-radius:50%;background:var(--primary);box-shadow:var(--shadow-float)}
+.frame .knob::before,.frame .knob::after{content:"";position:absolute;top:14px;border:6px solid transparent}
+.frame .knob::before{left:3px;border-right-color:var(--primary-ink)}
+.frame .knob::after{right:3px;border-left-color:var(--primary-ink)}
+.tag{position:absolute;top:14px;z-index:6;padding:5px 12px;border-radius:999px;font-size:12px;font-weight:800;pointer-events:none}
+.tag.b{left:14px;background-color:var(--scrim);color:var(--danger)}
+.tag.a{right:14px;background-color:var(--scrim);color:var(--primary)}
+.rows{display:grid;gap:12px}
+.crow{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:18px}
+.crow h3{font-size:15px;font-weight:800;margin-bottom:12px}
+.crow .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:560px){.crow .two{grid-template-columns:1fr}}
+.was,.now{border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.45}
+.was{background:var(--danger-soft);color:var(--ink)}
+.now{background:var(--primary-soft);color:var(--ink)}
+.was b,.now b{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px}
+.was b{color:var(--danger)}.now b{color:var(--primary)}
+
+.slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:40px}
+@media (max-width:700px){.slots{grid-template-columns:minmax(0,1fr)}}
+.slot{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:16/10;border:1px solid var(--line);background:var(--surface-2)}
+.slot img{width:100%;height:100%;object-fit:cover}
+.slot::after{content:"";position:absolute;inset:0;background:var(--scrim)}
+.slot span{position:absolute;left:16px;bottom:14px;z-index:2;font-weight:800;font-size:18px}
+.slot small{display:block;font-weight:600;font-size:12px;opacity:.8}
+
+.live{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 16px;margin-top:40px}
+.live figure{flex:none;scroll-snap-align:start}
+.live figcaption{font-size:13px;font-weight:700;color:var(--muted);margin-bottom:10px;text-align:center}
+.live .frame{height:760px;margin:0}
+
+/* этапы */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;counter-reset:s}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:22px;counter-increment:s}
+.step::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--primary);color:var(--primary-ink);font-weight:800;margin-bottom:14px}
+.step h3{font-size:18px;font-weight:800;margin-bottom:6px}
+.step p{color:var(--muted);font-size:15px}
+
+/* блоки текста */
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:28px}
+.panel h3{font-size:20px;font-weight:800;margin-bottom:6px}
+.panel .sub{color:var(--muted);margin-bottom:18px}
+.panel ul{list-style:none;display:grid;gap:12px}
+.panel li{display:flex;gap:12px;align-items:flex-start;font-size:15.5px}
+.panel li::before{content:"";flex:none;width:8px;height:8px;margin-top:9px;border-radius:50%;background:var(--primary)}
+.badge{display:inline-block;padding:4px 12px;border-radius:999px;background:var(--primary-soft);color:var(--primary);font-weight:800;font-size:12px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:14px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px}
+.ip{margin-top:12px;border-color:rgba(240,163,107,.35)}
+.price .amount{font-size:44px;font-weight:800;letter-spacing:-.02em;color:var(--primary);margin:4px 0 6px}
+.price{margin-bottom:12px;border-color:rgba(240,163,107,.35)}
+.note{color:var(--muted);font-size:13px;margin-top:18px;max-width:70ch}
+footer{margin-top:96px;border-top:1px solid var(--line);padding:32px 0 48px;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a{color:var(--primary);text-decoration:none;font-weight:700}
+footer b{color:var(--ink);letter-spacing:.1em}
+</style>
+</head>
+<body>
+
+<header class="nav"><div class="wrap">
+  <img class="logo" src="assets/logo.svg" alt="SEASNACK">
+  <ul>
+    <li><a href="#compare">Было / Стало</a></li>
+    <li><a href="#stages">Этапы</a></li>
+    <li><a href="#care">Ведение</a></li>
+    <li><a href="#terms">Условия</a></li>
+    <li><a href="#demo">Демо</a></li>
+  </ul>
+  <a class="btn" href="app.html">Открыть WebApp</a>
+</div></header>
+
+<main class="wrap">
+
+<section class="hero">
+  <div class="eyebrow">Предложение · 2026</div>
+  <h1>Sea Snack: свой WebApp вместо шаблонного бота</h1>
+  <p class="lead">Чистый бренд, понятная навигация и быстрый заказ в Telegram. Ниже — что было, что получилось, как мы доведём проект до запуска и на каких условиях будем работать.</p>
+  <div class="row"><a class="btn" href="#demo">Смотреть демо</a><a class="btn ghost" href="#compare">Смотреть сравнение</a><a class="btn ghost" href="https://t.me/spookydanya">Написать в Telegram</a></div>
+</section>
+
+<section id="compare">
+  <div class="sechead">
+    <div class="eyebrow">1 · Было / Стало</div>
+    <h2>Тот же магазин, другое впечатление</h2>
+    <p>Слева — шторка: потяните ползунок и сравните главный экран текущего бота-конструктора с новым WebApp. Справа — что именно изменилось.</p>
+  </div>
+  <div class="cmp">
+    <div class="frame cur" id="cur" role="slider" tabindex="0" aria-label="Сравнение до и после" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+      <iframe src="app.html?embed=1&amp;clean=1" title="Новый WebApp" loading="lazy" tabindex="-1"></iframe>
+      <div class="before" id="curtop"><img src="assets/before/9.webp" alt="Текущий бот"></div>
+      <div class="bar" id="curbar"><i class="knob"></i></div>
+      <span class="tag b">Было</span><span class="tag a">Стало</span>
+    </div>
+    <div class="rows">
+      <div class="crow"><h3>Бренд и подвал</h3><div class="two">
+        <div class="was"><b>Было</b>Чужой копирайт конструктора в подвале, общий шаблон без характера.</div>
+        <div class="now"><b>Стало</b>Только SEASNACK: собственный знак, палитра и шрифт, чистый подвал.</div></div></div>
+      <div class="crow"><h3>Категории и навигация</h3><div class="two">
+        <div class="was"><b>Было</b>Крупные плитки с разным клипартом, длинная лента, путаница разделов и товаров.</div>
+        <div class="now"><b>Стало</b>Компактный блок «Разделы» в две строки; текущий раздел всегда виден в верхней панели.</div></div></div>
+      <div class="crow"><h3>Поиск и фильтрация</h3><div class="two">
+        <div class="was"><b>Было</b>Только сортировка, нет понятных состояний выбора.</div>
+        <div class="now"><b>Стало</b>Сортировка, фильтры (хит, новинка, акция, острое, цена), чипы активных фильтров и «Сбросить всё», поиск по RU и EN.</div></div></div>
+      <div class="crow"><h3>Карточки товаров</h3><div class="two">
+        <div class="was"><b>Было</b>«Капсулы», обрезанный чип категории, две кнопки подряд, названия в пять строк, цена «175.00».</div>
+        <div class="now"><b>Стало</b>Фото 1:1, одна кнопка «+», название в две строки, цена без копеек, время работы кухни отдельной плашкой.</div></div></div>
+      <div class="crow"><h3>Заказ</h3><div class="two">
+        <div class="was"><b>Было</b>Стандартная корзина шаблона без привязки к вашей доставке.</div>
+        <div class="now"><b>Стало</b>Расчёт доставки по району, шкала до бесплатной доставки, оплата: наличные, Thai QR, карта РФ; готовый заказ уходит в Telegram или WhatsApp.</div></div></div>
+      <div class="crow"><h3>Визуал и контент</h3><div class="two">
+        <div class="was"><b>Было</b>Разношёрстные фото, клипарт и эмодзи.</div>
+        <div class="now"><b>Стало</b>Единый стиль и готовые слоты под фото и видео: баннеры, превью блюд, истории.</div></div></div>
+    </div>
+  </div>
+
+  <div class="slots">
+    <div class="slot"><img src="assets/img/banners/new.webp" alt=""><span>Новинки и акции<small>слот баннера 1</small></span></div>
+    <div class="slot"><img src="assets/img/banners/kitchen.webp" alt=""><span>Кухня<small>слот баннера 2</small></span></div>
+    <div class="slot"><img src="assets/img/banners/delivery.webp" alt=""><span>Доставка по Пхукету<small>слот баннера 3</small></span></div>
+  </div>
+
+  
+</section>
+
+<section id="stages">
+  <div class="sechead">
+    <div class="eyebrow">2 · Этапы работы</div>
+    <h2>От прототипа до запуска</h2>
+    <p>Сроки по каждому этапу фиксируем при старте; общий срок зависит от количества правок.</p>
+  </div>
+  <div class="steps">
+    <div class="step"><h3>Согласование прототипа</h3><p>Вы смотрите демо и присылаете правки единым списком. Определяем одного ответственного за итоговое согласование.</p></div>
+    <div class="step"><h3>Доработка</h3><p>Вношу согласованные правки пакетами: интерфейс, логика заказа, состав категорий.</p></div>
+    <div class="step"><h3>Наполнение</h3><p>Вы передаёте список позиций, цены, описания и фото. Я оформляю витрину, подбираю слоты под баннеры и видео.</p></div>
+    <div class="step"><h3>Подключение</h3><p>Бот и Mini App в Telegram, реальные контакты для заказов, способы оплаты и тарифы доставки.</p></div>
+    <div class="step"><h3>Проверка</h3><p>Тест на iPhone и Android внутри Telegram: каталог, фильтры, заказ, граничные случаи доставки.</p></div>
+    <div class="step"><h3>Запуск</h3><p>Публикация, передача ссылки и инструкций, старт ведения проекта.</p></div>
+  </div>
+</section>
+
+<section id="care">
+  <div class="sechead">
+    <div class="eyebrow">3 · Формат ведения</div>
+    <h2>Сопровождение и обновление</h2>
+    <p>Вам не нужно разбираться в коде и хостинге: вы присылаете материалы, а я аккуратно обновляю и пересобираю витрину.</p>
+  </div>
+  <div class="cols">
+    <div class="panel"><span class="badge">Как это работает</span>
+      <ul>
+        <li>Проект размещается и ведётся на стороне исполнителя.</li>
+        <li>Вы присылаете материалы, позиции, цены, фото или правки единым списком.</li>
+        <li>Я обновляю и пересобираю витрину: сначала проверяю на тестовой копии, затем публикую, поэтому интерфейс не ломается.</li>
+      </ul></div>
+    <div class="panel"><span class="badge">Стоимость</span>
+      <ul>
+        <li>Обновления после запуска — фиксированная ставка за пакет, согласуем заранее.</li>
+        <li>Доработки вне рамок и крупные изменения (новые разделы, механики, интеграции) — по отдельному согласованию.</li>
+        <li>Домен и размещение — условия обсуждаем при старте.</li>
+      </ul></div>
+  </div>
+</section>
+
+<section id="terms">
+  <div class="sechead">
+    <div class="eyebrow">4 · Условия</div>
+    <h2>Порядок работы и права на проект</h2>
+  </div>
+  <div class="panel price"><span class="badge">Стоимость и оплата</span>
+    <div class="amount">от 10 000 ฿</div>
+    <p class="sub">Базовый запуск или редизайн WebApp. Итоговую сумму фиксируем до старта: она зависит от объёма наполнения и доработок.</p>
+    <ul>
+      <li>Предоплата 50% перед стартом работ: она бронирует время под проект.</li>
+      <li>Остаток 50% — по готовности и сдаче, до запуска для клиентов.</li>
+    </ul>
+  </div>
+  <div class="cols">
+    <div class="panel"><h3>Работа</h3><p class="sub">Чтобы всё шло спокойно и предсказуемо.</p>
+      <ul>
+        <li>Правки передаются пакетами: пакет — единый список после показа версии.</li>
+        <li>Сроки называю по этапам перед стартом; они зависят от количества правок и скорости обратной связи.</li>
+        <li>Ключевые решения обсуждаем на созвонах, предложенные решения я объясняю и собираю обратную связь.</li>
+      </ul></div>
+    <div class="panel"><h3>Результат</h3><p class="sub">Что вы получите.</p>
+      <ul>
+        <li>Работающий WebApp Sea Snack в Telegram с вашим брендом.</li>
+        <li>Витрина с вашими позициями, ценами, фото и баннерами.</li>
+        <li>Короткая инструкция: как передавать материалы для обновлений.</li>
+      </ul></div>
+  </div>
+  <div class="panel ip"><span class="badge">Интеллектуальная собственность</span>
+    <ul>
+      <li>Все предложенные концепции, дизайн-решения, интерфейс и код являются объектом творческой интеллектуальной собственности автора.</li>
+      <li>Передача прав и разрешение на коммерческое использование проекта наступают только после полной оплаты. До этого использование материалов запрещено: публикация, запуск для клиентов, копирование и передача третьим лицам.</li>
+      <li>Демо-версия показывается для оценки и согласования.</li>
+    </ul>
+  </div>
+  <p class="note">Условия фиксируются при согласовании: договор или подтверждение в переписке. Обновления после запуска оплачиваются отдельно, по ставке за пакет.</p>
+</section>
+
+<section id="demo">
+  <div class="sechead">
+    <div class="eyebrow">5 · Демо WebApp</div>
+    <h2>Живой прототип</h2>
+    <p>Всё кликабельно: каталог, фильтры, корзина и оформление заказа. На телефоне откройте приложение отдельной страницей.</p>
+    <div><a class="btn" href="app.html">Открыть WebApp</a></div>
+  </div>
+  <div class="live">
+    <figure><figcaption>Каталог</figcaption><div class="frame"><iframe loading="lazy" src="app.html?embed=1&amp;clean=1&amp;go=sec:kitchen" title="Каталог"></iframe></div></figure>
+    <figure><figcaption>Товар с фасовкой</figcaption><div class="frame"><iframe loading="lazy" src="app.html?embed=1&amp;clean=1&amp;go=p:kilkenny" title="Товар"></iframe></div></figure>
+    <figure><figcaption>Корзина</figcaption><div class="frame"><iframe loading="lazy" src="app.html?embed=1&amp;clean=1&amp;seed=1&amp;go=cart" title="Корзина"></iframe></div></figure>
+    <figure><figcaption>Оформление</figcaption><div class="frame"><iframe loading="lazy" src="app.html?embed=1&amp;clean=1&amp;seed=1&amp;go=checkout" title="Оформление"></iframe></div></figure>
+  </div>
+</section>
+
+</main>
+
+<footer><div class="wrap"><span><b>SEASNACK</b> · предложение 2026</span><a href="https://t.me/spookydanya">t.me/spookydanya</a></div></footer>
+
+<script>
+(function(){
+  const f=document.getElementById('cur'),t=document.getElementById('curtop'),bar=document.getElementById('curbar');
+  let v=50,drag=false;
+  const set=x=>{v=Math.max(0,Math.min(100,x));t.style.clipPath=`inset(0 ${100-v}% 0 0)`;bar.style.left=v+'%';f.setAttribute('aria-valuenow',Math.round(v))};
+  const at=e=>{const r=f.getBoundingClientRect();set((e.clientX-r.left)/r.width*100)};
+  f.addEventListener('pointerdown',e=>{drag=true;f.setPointerCapture(e.pointerId);at(e);e.preventDefault()});
+  f.addEventListener('pointermove',e=>{if(drag)at(e)});
+  const end=()=>{drag=false};
+  f.addEventListener('pointerup',end);f.addEventListener('pointercancel',end);
+  f.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')set(v-5);if(e.key==='ArrowRight')set(v+5)});
+  set(50);
+})();
+</script>
+</body>
+</html>
