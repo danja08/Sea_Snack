@@ -15,7 +15,6 @@
 .banner p{font-size:var(--fs-sm);color:var(--ink);opacity:.85;margin-top:4px;max-width:85%}
 .banner .btn{min-height:40px;padding:0 18px;font-size:var(--fs-sm);margin-top:var(--s3)}
 .bnav{display:flex;align-items:center;justify-content:center;gap:var(--s3);margin-bottom:var(--s2)}
-.bbtn{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--surface);border:1px solid var(--line);color:var(--ink)}
 .dots{display:flex;gap:2px;align-items:center}
 .dots button{width:28px;height:28px;display:grid;place-items:center}
 .dots button::before{content:"";width:8px;height:8px;border-radius:4px;background:var(--line-strong);transition:all .2s}

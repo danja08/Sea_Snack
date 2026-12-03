@@ -19,7 +19,7 @@ function banners() {
     ${slot('new', 'Новинки и акции', 'Свежие поступления и скидки недели', '<button class="btn primary" data-act="goto" data-id="new">Смотреть</button>')}
     ${slot('kitchen', 'Кухня', 'Блинчики, омлеты, уха · готовим до 21:40', '<button class="btn primary" data-act="goto" data-id="kitchen">Выбрать блюдо</button>')}
     ${slot('delivery', 'Доставка по Пхукету', 'Ежедневно 12:00–22:00 · от 3 000 ฿ бесплатно', '<button class="btn primary" data-act="push" data-view="delivery">Условия</button>')}
-  </div><div class="bnav"><button class="bbtn" data-act="bgo" data-d="-1" aria-label="Предыдущий баннер">${icon('back', 'sm')}</button><div class="dots" id="bdots"><button class="on" data-act="bgo" data-i="0" aria-label="Баннер 1"></button><button data-act="bgo" data-i="1" aria-label="Баннер 2"></button><button data-act="bgo" data-i="2" aria-label="Баннер 3"></button></div><button class="bbtn" data-act="bgo" data-d="1" aria-label="Следующий баннер">${icon('chevr', 'sm')}</button></div>`;
+  </div><div class="bnav"><div class="dots" id="bdots"><button class="on" data-act="bgo" data-i="0" aria-label="Баннер 1"></button><button data-act="bgo" data-i="1" aria-label="Баннер 2"></button><button data-act="bgo" data-i="2" aria-label="Баннер 3"></button></div></div>`;
 }
 function listData() {
   const fn = sortFn();
@@ -101,9 +101,8 @@ export function initMenu(el) {
   view = el;
   on('goto', b => scrollToSection(b.dataset.id));
   on('bgo', el => {
-    const b = $('#banners', view), w = b.firstElementChild.offsetWidth + 16, n = b.children.length;
-    const cur = Math.round(b.scrollLeft / w);
-    const i = el.dataset.i !== undefined ? +el.dataset.i : (cur + +el.dataset.d + n) % n;
+    const b = $('#banners', view), w = b.firstElementChild.offsetWidth + 16;
+    const i = +el.dataset.i;
     b.scrollTo({ left: i * w, behavior: 'smooth' });
   });
   on('totop', () => view.scrollTo({ top: $('#catbox', view).offsetTop - 8, behavior: 'smooth' }));
