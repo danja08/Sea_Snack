@@ -74,10 +74,16 @@ h2{font-size:clamp(26px,4vw,38px);font-weight:800;letter-spacing:-.015em;line-he
 .slot span{position:absolute;left:16px;bottom:14px;z-index:2;font-weight:800;font-size:18px}
 .slot small{display:block;font-weight:600;font-size:12px;opacity:.8}
 
-.live{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 16px;margin-top:40px}
-.live figure{flex:none;scroll-snap-align:start}
-.live figcaption{font-size:13px;font-weight:700;color:var(--muted);margin-bottom:10px;text-align:center}
-.live .frame{height:760px;margin:0}
+.livenav{display:flex;align-items:center;gap:12px;margin-top:8px}
+.lbtn{flex:none;width:44px;height:44px;border-radius:50%;background:var(--surface);border:1px solid var(--line-strong);color:var(--ink);font-size:20px;font-weight:800;cursor:pointer}
+.lbtn:hover{background:var(--surface-2)}
+.ltabs{display:flex;gap:6px;overflow-x:auto;flex:1;min-width:0;padding:2px}
+.ltabs button{flex:none;height:40px;padding:0 16px;border-radius:999px;background:var(--surface);border:1px solid var(--line);color:var(--muted);font:inherit;font-weight:700;font-size:14px;cursor:pointer;white-space:nowrap}
+.ltabs button.on{background:var(--primary);border-color:var(--primary);color:var(--primary-ink)}
+.live{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:2px;padding:4px 2px 16px;margin-top:20px}
+.live figure{flex:0 0 min(390px,100%);min-width:0;scroll-snap-align:start}
+.live figcaption{font-size:13px;font-weight:700;color:var(--muted);margin-bottom:10px}
+.live .frame{height:760px;margin:0;width:100%}
 
 /* этапы */
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;counter-reset:s}
@@ -254,7 +260,17 @@ footer b{color:var(--ink);letter-spacing:.1em}
     <p>Всё кликабельно: каталог, фильтры, корзина и оформление заказа. На телефоне откройте приложение отдельной страницей.</p>
     <div><a class="btn" href="app.html">Открыть WebApp</a></div>
   </div>
-  <div class="live">
+  <div class="livenav" id="livenav">
+    <button class="lbtn" data-live="prev" aria-label="Предыдущий экран">&#8592;</button>
+    <div class="ltabs" role="tablist">
+      <button class="on" role="tab" data-live="0">Каталог</button>
+      <button role="tab" data-live="1">Товар</button>
+      <button role="tab" data-live="2">Корзина</button>
+      <button role="tab" data-live="3">Оформление</button>
+    </div>
+    <button class="lbtn" data-live="next" aria-label="Следующий экран">&#8594;</button>
+  </div>
+  <div class="live" id="live">
     <figure><figcaption>Каталог</figcaption><div class="frame"><iframe loading="lazy" src="app.html?embed=1&amp;clean=1&amp;go=sec:kitchen" title="Каталог"></iframe></div></figure>
     <figure><figcaption>Товар с фасовкой</figcaption><div class="frame"><iframe loading="lazy" src="app.html?embed=1&amp;clean=1&amp;go=p:kilkenny" title="Товар"></iframe></div></figure>
     <figure><figcaption>Корзина</figcaption><div class="frame"><iframe loading="lazy" src="app.html?embed=1&amp;clean=1&amp;seed=1&amp;go=cart" title="Корзина"></iframe></div></figure>
@@ -278,6 +294,18 @@ footer b{color:var(--ink);letter-spacing:.1em}
   f.addEventListener('pointerup',end);f.addEventListener('pointercancel',end);
   f.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')set(v-5);if(e.key==='ArrowRight')set(v+5)});
   set(50);
+})();
+
+(function(){
+  const live=document.getElementById('live'),nav=document.getElementById('livenav');
+  if(!live||!nav)return;
+  const tabs=[...nav.querySelectorAll('.ltabs button')],figs=[...live.children];
+  const step=()=>figs[1].offsetLeft-figs[0].offsetLeft;
+  const cur=()=>live.scrollLeft>=live.scrollWidth-live.clientWidth-3?figs.length-1:Math.max(0,Math.min(figs.length-1,Math.round(live.scrollLeft/step())));
+  const go=i=>live.scrollTo({left:Math.max(0,Math.min(figs.length-1,i))*step(),behavior:'smooth'});
+  const mark=()=>{const c=cur();tabs.forEach((t,k)=>t.classList.toggle('on',k===c));const t=tabs[c];if(t)t.parentElement.scrollTo({left:t.offsetLeft-12,behavior:'smooth'})};
+  nav.addEventListener('click',e=>{const b=e.target.closest('[data-live]');if(!b)return;const d=b.dataset.live;go(d==='prev'?cur()-1:d==='next'?cur()+1:+d)});
+  live.addEventListener('scroll',()=>{clearTimeout(live._t);live._t=setTimeout(mark,80)},{passive:true});
 })();
 </script>
 </body>
